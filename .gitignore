@@ -221,6 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+<<<<<<< HEAD
+=======
+
+>>>>>>> 330c25f (Initial git ignore change)
 # Python
 __pycache__/
 *.py[cod]

@@ -221,3 +221,31 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data files
+data/raw/*
+data/processed/*
+!data/sample/.gitkeep
+
+# Secrets
+*.pem
+*.key
+secrets.json
+credentials.json
+
+# IDE
+.vscode/
+.DS_Store
+
+# Logs
+*.log
+logs/

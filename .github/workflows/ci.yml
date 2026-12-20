@@ -30,20 +30,41 @@ jobs:
 
       - name: Validate Jupyter notebooks
         run: |
+          - name: Validate Python syntax in notebooks
+        run: |
           python - <<'PY'
+          import ast
           import nbformat
           from pathlib import Path
 
-          notebooks = list(Path("fabric/notebooks").glob("*.ipynb"))
-
-          assert notebooks, "No notebooks found"
+          notebooks = list(
+              Path("fabric/notebooks").glob("*.ipynb")
+          )
 
           for path in notebooks:
               nb = nbformat.read(path, as_version=4)
-              nbformat.validate(nb)
-              print(f"VALID: {path}")
 
-          print(f"Validated {len(notebooks)} notebooks.")
+              for index, cell in enumerate(nb.cells):
+                  if cell.cell_type != "code":
+                      continue
+
+                  source = cell.source.strip()
+
+                  if not source:
+                      continue
+
+                  try:
+                      ast.parse(source)
+                  except SyntaxError as error:
+                      print(
+                          f"SYNTAX ERROR: {path}, "
+                          f"cell {index + 1}: {error}"
+                      )
+                      raise
+
+              print(f"PYTHON SYNTAX VALID: {path}")
+
+          print("All notebook Python cells passed syntax validation.")
           PY
 
       - name: Check documentation

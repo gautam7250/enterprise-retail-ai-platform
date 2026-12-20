@@ -48,7 +48,7 @@ Source Systems → Data Ingestion → Bronze → Silver → Gold → Power BI / 
 
 ## Project Status
 
-Phase 0: Project setup and architecture – In progress.
+
 
 ## Disclaimer
 

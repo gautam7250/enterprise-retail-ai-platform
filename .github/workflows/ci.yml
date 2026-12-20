@@ -52,9 +52,9 @@ jobs:
 
           for file in \
             README.md \
-            docs/architecture/architecture.md  \
-            docs/data-model.md \
-            docs/data-quality-framework.md
+            docs/architecture/architecture.md \
+            docs/data-dictionary/data_dictionary.md \
+            docs/data-quality/data_quality_framework.md
           do
             if [ -f "$file" ]; then
               echo "FOUND: $file"

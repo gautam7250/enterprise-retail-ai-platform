@@ -116,3 +116,45 @@
 - Watermark: tracks the last successfully processed source timestamp.
 - Duplicate prevention: use business keys and deterministic merge logic.
 
+
+# RETAILNOVA — Dimensional Data Model
+
+## Overview
+RetailNova uses a star-schema-oriented semantic model.
+
+## Dimension Tables
+
+| Table | Rows | Purpose |
+|---|---:|---|
+| dim_customer | 5,000 | Customer analysis |
+| dim_product | 500 | Product and category analysis |
+| dim_date | 719 | Time-based analysis |
+
+## Fact Tables
+
+| Table | Rows | Purpose |
+|---|---:|---|
+| fact_sales | 25,000 | Sales transactions |
+| fact_returns | 718 | Product returns |
+| fact_inventory | 2,500 | Inventory snapshots |
+
+## Relationships
+
+All eight relationships are active, one-to-many, with single-direction filtering.
+
+- dim_customer → fact_sales
+- dim_customer → fact_returns
+- dim_product → fact_sales
+- dim_product → fact_returns
+- dim_product → fact_inventory
+- dim_date → fact_sales
+- dim_date → fact_returns
+- dim_date → fact_inventory
+
+## Modelling Benefits
+
+- Consistent dimensional filtering.
+- Easier DAX measure development.
+- Improved analytical usability.
+- Reusable dimensions across business processes.
+- Clear separation between facts and descriptive attributes.

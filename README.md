@@ -112,6 +112,21 @@ Detailed project documentation:
 - [x] Power BI dashboard.
 - [x] Technical documentation.
 
+
+## Enterprise Architecture
+
+The RETAILNOVA platform follows a Microsoft Fabric Medallion Architecture, transforming raw retail data into trusted business intelligence.
+
+![RETAILNOVA Enterprise Architecture](docs/architecture-diagram.md)
+
+**Architecture layers:**
+- **Bronze:** Raw source data ingestion.
+- **Silver:** Data cleansing, standardisation and validation.
+- **Gold:** Business-ready dimensional models and fact tables.
+- **Semantic Model:** Star schema with DAX measures.
+- **Power BI:** Interactive retail intelligence dashboards.
+
+
 ## Author
 
 **Gautam Sharma**

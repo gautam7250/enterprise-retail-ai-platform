@@ -52,7 +52,7 @@ jobs:
 
           for file in \
             README.md \
-            docs/architecture-diagram.md \
+            docs/architecture/architecture.md  \
             docs/data-model.md \
             docs/data-quality-framework.md
           do

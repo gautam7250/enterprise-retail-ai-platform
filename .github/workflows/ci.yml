@@ -34,7 +34,7 @@ jobs:
           import nbformat
           from pathlib import Path
 
-          notebooks = list(Path("notebooks").glob("*.ipynb"))
+          notebooks = list(Path("fabric/notebooks").glob("*.ipynb"))
 
           assert notebooks, "No notebooks found"
 

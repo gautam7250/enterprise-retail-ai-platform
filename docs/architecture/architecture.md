@@ -63,3 +63,76 @@ The reporting layer analyses:
 Gold-layer validation checks were executed successfully.
 
 The final analytical datasets were checked for data quality before being used in the semantic model.
+
+
+## RETAILNOVA Architecture
+
+```mermaid
+flowchart TD
+    A["Source Data<br/>Customers · Products<br/>Orders · Inventory · Returns"]
+
+    subgraph FABRIC["Microsoft Fabric"]
+        subgraph BRONZE["Bronze Layer — Raw"]
+            B["Bronze Delta Tables<br/>6 source tables"]
+        end
+
+        subgraph SILVER["Silver Layer — Cleansed"]
+            C["Data Cleaning<br/>Standardisation<br/>Deduplication"]
+        end
+
+        subgraph GOLD["Gold Layer — Business Ready"]
+            D["dim_customer"]
+            E["dim_product"]
+            F["dim_date"]
+            G["fact_sales"]
+            H["fact_returns"]
+            I["fact_inventory"]
+        end
+
+        J["Data Quality Validation"]
+        K["Power BI Semantic Model<br/>Star Schema · 8 Relationships"]
+    end
+
+    L["Power BI<br/>RetailNova Dashboard"]
+
+    A --> B
+    B --> C
+    C --> D
+    C --> E
+    C --> F
+    C --> G
+    C --> H
+    C --> I
+
+    D --> J
+    E --> J
+    F --> J
+    G --> J
+    H --> J
+    I --> J
+
+    J --> K
+    K --> L
+
+    classDef source fill:#E8EAF6,stroke:#5965A8,color:#20264D
+    classDef bronze fill:#F5E7D7,stroke:#B87936,color:#513719
+    classDef silver fill:#DCEBE4,stroke:#54816C,color:#183B35
+    classDef gold fill:#F3DFE1,stroke:#B66B78,color:#542C35
+    classDef bi fill:#E5E8F4,stroke:#5965A8,color:#20264D
+
+    class A source
+    class B bronze
+    class C silver
+    class D,E,F,G,H,I gold
+    class J,K,L bi
+```
+
+### Architecture highlights
+
+- **Bronze:** Six raw source tables stored in Delta format.
+- **Silver:** Cleansing and standardisation before analytical modelling.
+- **Gold:** Three dimensions and three fact tables.
+- **Quality:** Validation checks across the Gold layer.
+- **Semantic model:** Eight active relationships.
+- **Analytics:** Power BI dashboard for retail business intelligence.
+

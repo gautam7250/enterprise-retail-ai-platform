@@ -28,9 +28,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install nbformat
 
-      - name: Validate Jupyter notebooks
-        run: |
-          - name: Validate Python syntax in notebooks
+      - 
+      - name: Validate Python syntax in notebooks
         run: |
           python - <<'PY'
           import ast
@@ -67,6 +66,7 @@ jobs:
           print("All notebook Python cells passed syntax validation.")
           PY
 
+
       - name: Check documentation
         run: |
           echo "Checking project documentation..."
@@ -74,8 +74,8 @@ jobs:
           for file in \
             README.md \
             docs/architecture/architecture.md  \
-            docs/data-dictionary/data_dictionary.md \
-            docs/data-quality/data_quality_framework.md
+            docs/data-model.md \
+            docs/data-quality-framework.md
           do
             if [ -f "$file" ]; then
               echo "FOUND: $file"

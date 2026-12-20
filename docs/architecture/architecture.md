@@ -136,3 +136,41 @@ flowchart TD
 - **Semantic model:** Eight active relationships.
 - **Analytics:** Power BI dashboard for retail business intelligence.
 
+# RETAILNOVA — Enterprise Architecture
+
+```mermaid
+flowchart TB
+    A["Retail Source Data<br/>Customers • Products • Orders<br/>Order Items • Inventory • Returns"]
+
+    subgraph FABRIC["Microsoft Fabric — Lakehouse Platform"]
+        B["BRONZE LAYER<br/>Raw Delta Tables"]
+        C["SILVER LAYER<br/>Cleansing • Standardisation<br/>Validation • Transformation"]
+        D["GOLD LAYER<br/>dim_customer • dim_product<br/>dim_date<br/>fact_sales • fact_returns<br/>fact_inventory"]
+
+        B --> C
+        C --> D
+    end
+
+    subgraph ANALYTICS["Analytics & Consumption"]
+        E["Power BI Semantic Model<br/>Star Schema • DAX Measures"]
+        F["RETAILNOVA Dashboard<br/>Revenue • Profit • Sales<br/>Returns • Inventory • KPIs"]
+        E --> F
+    end
+
+    G["Data Quality Framework<br/>Completeness • Uniqueness<br/>Validity • Referential Integrity"]
+
+    A --> B
+    D --> E
+    C --> G
+    D --> G
+
+    style A fill:#183B35,color:#fff
+    style B fill:#DCEBE4,color:#183B35
+    style C fill:#E5E8F4,color:#25352F
+    style D fill:#F5E7D7,color:#25352F
+    style E fill:#DCEBE4,color:#183B35
+    style F fill:#183B35,color:#fff
+    style G fill:#F3DFE1,color:#25352F
+```
+
+

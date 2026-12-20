@@ -158,3 +158,98 @@ All eight relationships are active, one-to-many, with single-direction filtering
 - Improved analytical usability.
 - Reusable dimensions across business processes.
 - Clear separation between facts and descriptive attributes.
+
+
+
+# RETAILNOVA — Gold Layer Data Dictionary
+
+## 1. Overview
+
+This document describes the Gold-layer analytical tables used by the RetailNova semantic model.
+
+Total Gold records: 34,437.
+
+## 2. Dimension Tables
+
+### dim_customer
+
+| Attribute | Description |
+|---|---|
+| customer_id | Unique customer identifier |
+| Purpose | Customer segmentation and sales analysis |
+| Row count | 5,000 |
+| Table type | Dimension |
+
+### dim_product
+
+| Attribute | Description |
+|---|---|
+| product_id | Unique product identifier |
+| category | Product category |
+| Purpose | Product and category performance analysis |
+| Row count | 500 |
+| Table type | Dimension |
+
+### dim_date
+
+| Attribute | Description |
+|---|---|
+| date_key | Date dimension key |
+| date | Calendar date |
+| year | Calendar year |
+| month | Numeric month |
+| month_name | Month name |
+| Purpose | Time-based analysis |
+| Row count | 719 |
+| Table type | Dimension |
+
+## 3. Fact Tables
+
+### fact_sales
+
+| Attribute | Description |
+|---|---|
+| order_id | Order identifier |
+| customer_id | Customer foreign key |
+| product_id | Product foreign key |
+| date_key | Date foreign key |
+| line_total | Sales line revenue |
+| quantity | Units sold |
+| gross_amount | Gross sales amount |
+| cost_amount | Product cost |
+| discount_amount | Discount amount |
+| Purpose | Retail sales and profitability analysis |
+| Row count | 25,000 |
+
+### fact_returns
+
+| Attribute | Description |
+|---|---|
+| return_id | Return identifier |
+| customer_id | Customer foreign key |
+| product_id | Product foreign key |
+| date_key | Date foreign key |
+| return_quantity | Units returned |
+| refund_amount | Refund value |
+| Purpose | Returns and refund analysis |
+| Row count | 718 |
+
+### fact_inventory
+
+| Attribute | Description |
+|---|---|
+| product_id | Product foreign key |
+| date_key | Date foreign key |
+| Purpose | Inventory availability and stock analysis |
+| Row count | 2,500 |
+
+## 4. Data Modelling Notes
+
+- Dimension tables provide descriptive attributes.
+- Fact tables contain measurable business events or snapshots.
+- Foreign keys connect facts to shared dimensions.
+- Relationships use one-to-many cardinality and single-direction filtering.
+
+## 5. Important Note
+
+This is a high-level business dictionary. Confirm exact column names, data types, nullability and key constraints against the actual Gold tables before treating this document as a complete technical schema.

@@ -48,9 +48,21 @@ jobs:
 
       - name: Check documentation
         run: |
-          test -f README.md
-          test -f docs/architecture.md
-          test -f docs/data-model.md
-          test -f docs/data-quality-framework.md
+          echo "Checking project documentation..."
+
+          for file in \
+            README.md \
+            docs/architecture.md \
+            docs/data-model.md \
+            docs/data-quality-framework.md
+          do
+            if [ -f "$file" ]; then
+              echo "FOUND: $file"
+            else
+              echo "MISSING: $file"
+              exit 1
+            fi
+          done
+
           echo "Documentation checks passed."
 

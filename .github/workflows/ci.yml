@@ -28,7 +28,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install nbformat
 
-      - 
+      
       - name: Validate Python syntax in notebooks
         run: |
           python - <<'PY'
